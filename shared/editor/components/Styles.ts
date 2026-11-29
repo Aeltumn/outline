@@ -1388,25 +1388,6 @@ a:first-child {
   }
 }
 
-h1:not(.placeholder):not([data-heading-prefix])::before {
-  content: "H1";
-}
-h2:not(.placeholder):not([data-heading-prefix])::before {
-  content: "H2";
-}
-h3:not(.placeholder):not([data-heading-prefix])::before {
-  content: "H3";
-}
-h4:not(.placeholder):not([data-heading-prefix])::before {
-  content: "H4";
-}
-h5:not(.placeholder):not([data-heading-prefix])::before {
-  content: "H5";
-}
-h6:not(.placeholder):not([data-heading-prefix])::before {
-  content: "H6";
-}
-
 .ProseMirror[contenteditable="true"]:focus-within,
 .ProseMirror-focused {
   h1,
