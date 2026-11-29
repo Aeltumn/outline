@@ -1,0 +1,54 @@
+name: Publish Docker image
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-publish
+  cancel-in-progress: true
+
+env:
+  PLATFORM: linux/amd64
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # The Dockerfiles raise the Node heap limit to 24GB, more than the
+      # runner has in RAM, so add swap as a safety margin.
+      - name: Add swap
+        run: |
+          sudo fallocate -l 8G /mnt/build.swap
+          sudo chmod 600 /mnt/build.swap
+          sudo mkswap /mnt/build.swap
+          sudo swapon /mnt/build.swap
+
+      - name: Log in to GitHub Container Registry
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Build base image
+        run: docker build --platform "$PLATFORM" -f Dockerfile.base -t outline-base:local .
+
+      # The source label replaces the Dockerfile's upstream one, so the
+      # package is linked to this fork.
+      - name: Build and push image
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker build --platform "$PLATFORM" -f Dockerfile \
+            --build-arg BASE_IMAGE=outline-base:local \
+            --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
+            -t "$image:latest" -t "$image:$GITHUB_REF_NAME" .
+          docker push "$image:latest"
+          docker push "$image:$GITHUB_REF_NAME"
