@@ -193,22 +193,27 @@ interface PresetColor {
 }
 
 export const presetColors: PresetColor[] = [
-  { hex: "#FDEA9B", name: "Coral" },
-  { hex: "#FED46A", name: "Apricot" },
-  { hex: "#FA551E", name: "Sunset" },
-  { hex: "#B4DC19", name: "Smoothie" },
-  { hex: "#C8AFF0", name: "Bubblegum" },
-  { hex: "#3CBEFC", name: "Neon" },
+  { hex: "#BE524B", name: "Red" },
+  { hex: "#447ACB", name: "Blue" },
+  { hex: "#4F9768", name: "Green" },
+  { hex: "#865DBB", name: "Purple" },
+  { hex: "#BA4A78", name: "Pink" },
+  { hex: "#C19138", name: "Yellow" },
+  { hex: "#CB7B37", name: "Orange" },
+  { hex: "#9B9B9B", name: "Gray" },
+  { hex: "#A27763", name: "Brown" },
 ];
 
 export const presetTextColors: PresetColor[] = [
-  { hex: "#E00000", name: "Red" },
-  { hex: "#2563EB", name: "Blue" },
-  { hex: "#008A00", name: "Green" },
-  { hex: "#9333EA", name: "Purple" },
-  { hex: "#FFA500", name: "Orange" },
-  { hex: "#A8A29E", name: "Gray" },
-  { hex: "#92400E", name: "Brown" },
+  { hex: "#BE524B", name: "Red" },
+  { hex: "#447ACB", name: "Blue" },
+  { hex: "#4F9768", name: "Green" },
+  { hex: "#865DBB", name: "Purple" },
+  { hex: "#BA4A78", name: "Pink" },
+  { hex: "#C19138", name: "Yellow" },
+  { hex: "#CB7B37", name: "Orange" },
+  { hex: "#9B9B9B", name: "Gray" },
+  { hex: "#A27763", name: "Brown" },
 ];
 
 export const hexToRgba = (hex: string): RgbaColor => {
